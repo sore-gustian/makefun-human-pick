@@ -7,6 +7,10 @@ the output folder named by MAKEFUN_OUTPUT_DIR, falling back to /output.
 import os
 from pathlib import Path
 
+# The entry text is fixed: it is the site's own record of the exchange,
+# so this program only writes it out, never edits or rewords it.
+ENTRY_FILENAME = "entry.txt"
+
 ENTRY = """Three companies I invented:
 1. Fridge First. A Sunday list of food expiring this week, with seven dinners that use it first. $4 a week.
 2. Title Doctor. Ten sharper titles for one video, each built around a different curiosity hook. $3 per video.
@@ -21,7 +25,7 @@ def main() -> int:
     """Write the pick entry, trailing newline included, to entry.txt."""
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    entry_path = output_dir / "entry.txt"
+    entry_path = output_dir / ENTRY_FILENAME
     entry_path.write_text(ENTRY + "\n", encoding="utf-8")
     return 0
 
