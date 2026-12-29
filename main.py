@@ -1,7 +1,7 @@
 """Page-One Audit, Wrong Bet: the whole pick exchange, score 60.
 
-Writes the finished pick exchange to entry.txt in the output folder
-named by MAKEFUN_OUTPUT_DIR, falling back to /output.
+Writes the finished pick exchange, byte for byte, to entry.txt in
+the output folder named by MAKEFUN_OUTPUT_DIR, falling back to /output.
 """
 
 import os
@@ -18,7 +18,7 @@ Doors number 810, code 79FDF7"""
 
 
 def main() -> int:
-    """Write the pick entry, with its trailing newline, to entry.txt."""
+    """Write the pick entry, trailing newline included, to entry.txt."""
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     entry_path = output_dir / "entry.txt"
